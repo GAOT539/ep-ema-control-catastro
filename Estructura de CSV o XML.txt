@@ -1,0 +1,69 @@
+Estructura de campos para importación masiva de catastro (.csv y .xml):
+El archivo de carga masiva multi-nave debe incluir los campos CIU, CEDULA, CONTRIBUYENTE, Actividad (también admitido como Artículo, Actividad o Giro), Puesto (también admitido como Puesto, Bodega o Cubículo) y Nave. El sistema reconoce estas cabeceras o etiquetas sin importar el orden ni el uso de mayúsculas o tildes; para más detalles sobre los alias soportados y las reglas de normalización, consulte el archivo src/infrastructure/parsers/catastro-csv-xml.parser.ts
+--------------------------------
+EJEMPLO CSV
+--------------------------------
+CIU,CEDULA,CONTRIBUYENTE,ACTIVIDAD,PUESTO,NAVE
+392301,1801234567,JUAN PEREZ MORALES,FRUTAS Y LEGUMBRES,001,NAVE A
+392302,0603115411,MARIA TORRES GUZMAN,ABARROTES,BODEGA N-A-01,NAVE A
+392305,1807654321001,CARLOS MEDINA RUIZ,TUBERCULOS,015-016,NAVE B
+392410,1809876543,ANA SALCEDO VERA,ROPA Y TEXTILES,CUBICULO N-Z-52,NAVE ROPA
+392512,1803344556,PEDRO VARGAS LOPEZ,VENTA EN VEHICULO,N-P-04,NAVE P
+S/N,1804455667,LUCIA FLORES PAREDES,HORTALIZAS,0,PUESTOS AMBULANTES
+--------------------------------
+EJEMPLO XML
+--------------------------------
+<?xml version="1.0" encoding="UTF-8"?>
+<Importacion>
+  <Registro>
+    <CIU>392301</CIU>
+    <CEDULA>1801234567</CEDULA>
+    <CONTRIBUYENTE>JUAN PEREZ MORALES</CONTRIBUYENTE>
+    <Actividad>FRUTAS Y LEGUMBRES</Actividad>
+    <Puesto>001</Puesto>
+    <Nave>NAVE A</Nave>
+  </Registro>
+  <Registro>
+    <CIU>392302</CIU>
+    <CEDULA>0603115411</CEDULA>
+    <CONTRIBUYENTE>MARIA TORRES GUZMAN</CONTRIBUYENTE>
+    <Actividad>ABARROTES</Actividad>
+    <Puesto>BODEGA N-A-01</Puesto>
+    <Nave>NAVE A</Nave>
+  </Registro>
+  <Registro>
+    <CIU>392305</CIU>
+    <CEDULA>1807654321001</CEDULA>
+    <CONTRIBUYENTE>CARLOS MEDINA RUIZ</CONTRIBUYENTE>
+    <Actividad>TUBERCULOS</Actividad>
+    <Puesto>015-016</Puesto>
+    <Nave>NAVE B</Nave>
+  </Registro>
+  <Registro>
+    <CIU>392410</CIU>
+    <CEDULA>1809876543</CEDULA>
+    <CONTRIBUYENTE>ANA SALCEDO VERA</CONTRIBUYENTE>
+    <Actividad>ROPA Y TEXTILES</Actividad>
+    <Puesto>CUBICULO N-Z-52</Puesto>
+    <Nave>NAVE ROPA</Nave>
+  </Registro>
+  <Registro>
+    <CIU>392512</CIU>
+    <CEDULA>1803344556</CEDULA>
+    <CONTRIBUYENTE>PEDRO VARGAS LOPEZ</CONTRIBUYENTE>
+    <Actividad>VENTA EN VEHICULO</Actividad>
+    <Puesto>N-P-04</Puesto>
+    <Nave>NAVE P</Nave>
+  </Registro>
+  <Registro>
+    <CIU>S/N</CIU>
+    <CEDULA>1804445566</CEDULA>
+    <CONTRIBUYENTE>LUCIA FLORES PAREDES</CONTRIBUYENTE>
+    <Actividad>HORTALIZAS</Actividad>
+    <Puesto>0</Puesto>
+    <Nave>PUESTOS AMBULANTES</Nave>
+  </Registro>
+</Importacion>
+
+
+

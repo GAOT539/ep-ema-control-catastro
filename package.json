@@ -7,7 +7,8 @@
     "dev:https": "next dev -H 0.0.0.0 -p 5050 --experimental-https",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 5050",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:dev": "tsx prisma/seed-dev-completo.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
